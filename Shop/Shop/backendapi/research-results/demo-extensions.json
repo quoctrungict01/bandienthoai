@@ -1,0 +1,4021 @@
+{
+  "dataset": {
+    "name": "GR2-demo (tái tạo offline)",
+    "orders": 1000,
+    "checksum": "d1eb602b9280f67944583f56b7e9f832539a7925"
+  },
+  "m1": {
+    "dataset": {
+      "name": "GR2-demo (tái tạo offline)",
+      "generatorVersion": null,
+      "profile": null,
+      "seed": 20261026,
+      "checksum": "d1eb602b9280f67944583f56b7e9f832539a7925",
+      "orders": 1000,
+      "products": 41
+    },
+    "split": {
+      "train": 700,
+      "validation": 100,
+      "test": 200,
+      "validationQueries": 130,
+      "testQueries": 281
+    },
+    "rare": {
+      "products": [
+        "03654b466bb61b3645170169"
+      ],
+      "count": 1,
+      "limit": 4,
+      "historyOrders": 800
+    },
+    "tuning": {
+      "flat": {
+        "selected": {
+          "minSupport": 0.003,
+          "minConfidence": 0.05
+        },
+        "selectedOnGridEdge": []
+      },
+      "m1": {
+        "selected": {
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first"
+        },
+        "strategy": "reduced",
+        "selectedOnGridEdge": [
+          "sup sản phẩm ở giá trị nhỏ nhất của lưới",
+          "sup danh mục ở giá trị lớn nhất của lưới"
+        ],
+        "top5": [
+          {
+            "productMinSupport": 0.002,
+            "categoryMinSupport": 0.1,
+            "minConfidence": 0.05,
+            "policy": "specific-first",
+            "precision": 0.2676923076923075,
+            "recall": 0.8141025641025641,
+            "hitRate": 0.8538461538461538,
+            "coverage": 0.8536585365853658,
+            "ruleQueryRate": 1
+          },
+          {
+            "productMinSupport": 0.002,
+            "categoryMinSupport": 0.1,
+            "minConfidence": 0,
+            "policy": "specific-first",
+            "precision": 0.2676923076923075,
+            "recall": 0.8141025641025641,
+            "hitRate": 0.8538461538461538,
+            "coverage": 0.8780487804878049,
+            "ruleQueryRate": 1
+          },
+          {
+            "productMinSupport": 0.002,
+            "categoryMinSupport": 0.05,
+            "minConfidence": 0.05,
+            "policy": "specific-first",
+            "precision": 0.2676923076923075,
+            "recall": 0.8141025641025641,
+            "hitRate": 0.8538461538461538,
+            "coverage": 0.8536585365853658,
+            "ruleQueryRate": 1
+          },
+          {
+            "productMinSupport": 0.002,
+            "categoryMinSupport": 0.05,
+            "minConfidence": 0,
+            "policy": "specific-first",
+            "precision": 0.2676923076923075,
+            "recall": 0.8141025641025641,
+            "hitRate": 0.8538461538461538,
+            "coverage": 0.8780487804878049,
+            "ruleQueryRate": 1
+          },
+          {
+            "productMinSupport": 0.002,
+            "categoryMinSupport": 0.02,
+            "minConfidence": 0.05,
+            "policy": "specific-first",
+            "precision": 0.2676923076923075,
+            "recall": 0.8141025641025641,
+            "hitRate": 0.8538461538461538,
+            "coverage": 0.8536585365853658,
+            "ruleQueryRate": 1
+          }
+        ],
+        "configurations": 348,
+        "miningRuns": 29
+      }
+    },
+    "results": [
+      {
+        "key": "category-based",
+        "label": "Category-Based (cùng danh mục → bán chạy)",
+        "params": null,
+        "fitMs": 0.5075819999999567,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.07046263345195719,
+          "recall": 0.22835112692763934,
+          "hitRate": 0.3309608540925267,
+          "coverage": 0.9512195121951219,
+          "recommendedProducts": 39,
+          "ruleQueryRate": 0,
+          "avgListLength": 5,
+          "hierarchyRuleQueryRate": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.07046263345195719,
+            "low": 0.05512367491166072,
+            "high": 0.08591065292096202
+          },
+          "recall": {
+            "mean": 0.22835112692763934,
+            "low": 0.17333333333333337,
+            "high": 0.2810578105781058
+          },
+          "hit": {
+            "mean": 0.3309608540925267,
+            "low": 0.26277372262773724,
+            "high": 0.3958333333333333
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 1
+        }
+      },
+      {
+        "key": "current-rules-only",
+        "label": "Hệ thống hiện tại – chỉ luật (sup 0.01, conf 0.2)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.01,
+          "minConfidence": 0.2,
+          "fallback": false
+        },
+        "fitMs": 1.4787139999998544,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.18505338078291841,
+          "recall": 0.526097271648873,
+          "hitRate": 0.5836298932384342,
+          "coverage": 0.5121951219512195,
+          "recommendedProducts": 21,
+          "ruleQueryRate": 0.7686832740213523,
+          "avgListLength": 2.3096085409252667,
+          "hierarchyRuleQueryRate": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.18505338078291841,
+            "low": 0.14904942965779472,
+            "high": 0.22108843537415018
+          },
+          "recall": {
+            "mean": 0.526097271648873,
+            "low": 0.45006016847172087,
+            "high": 0.6034002229654404
+          },
+          "hit": {
+            "mean": 0.5836298932384342,
+            "low": 0.5053763440860215,
+            "high": 0.6643598615916955
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 0
+        }
+      },
+      {
+        "key": "current-with-fallback",
+        "label": "Hệ thống hiện tại – luật + fallback",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.01,
+          "minConfidence": 0.2,
+          "fallback": true
+        },
+        "fitMs": 2.0790309999999863,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.19288256227758035,
+          "recall": 0.5441874258600237,
+          "hitRate": 0.6156583629893239,
+          "coverage": 0.975609756097561,
+          "recommendedProducts": 40,
+          "ruleQueryRate": 0.7686832740213523,
+          "avgListLength": 5,
+          "hierarchyRuleQueryRate": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.19288256227758035,
+            "low": 0.1585185185185187,
+            "high": 0.22905405405405457
+          },
+          "recall": {
+            "mean": 0.5441874258600237,
+            "low": 0.4720216606498196,
+            "high": 0.6196868008948546
+          },
+          "hit": {
+            "mean": 0.6156583629893239,
+            "low": 0.5428571428571428,
+            "high": 0.6958041958041958
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 1
+        }
+      },
+      {
+        "key": "tuned-rules-only",
+        "label": "Luật một cấp – chỉ luật (tham số validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.003,
+          "minConfidence": 0.05,
+          "fallback": false
+        },
+        "fitMs": 3.6946629999999914,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2476868327402141,
+          "recall": 0.7010676156583628,
+          "hitRate": 0.7295373665480427,
+          "coverage": 0.6585365853658537,
+          "recommendedProducts": 27,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 3.6156583629893237,
+          "hierarchyRuleQueryRate": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2476868327402141,
+            "low": 0.20656934306569386,
+            "high": 0.29328859060402773
+          },
+          "recall": {
+            "mean": 0.7010676156583628,
+            "low": 0.6260762607626076,
+            "high": 0.7718120805369127
+          },
+          "hit": {
+            "mean": 0.7295373665480427,
+            "low": 0.6534296028880866,
+            "high": 0.8020833333333334
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 0
+        }
+      },
+      {
+        "key": "tuned-with-fallback",
+        "label": "Luật một cấp + fallback (tham số validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.003,
+          "minConfidence": 0.05,
+          "fallback": true
+        },
+        "fitMs": 2.6286159999999654,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2519572953736661,
+          "recall": 0.7117437722419928,
+          "hitRate": 0.7508896797153025,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "hierarchyRuleQueryRate": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2519572953736661,
+            "low": 0.2116363636363641,
+            "high": 0.2979020979020982
+          },
+          "recall": {
+            "mean": 0.7117437722419928,
+            "low": 0.6388888888888888,
+            "high": 0.7804136253041362
+          },
+          "hit": {
+            "mean": 0.7508896797153025,
+            "low": 0.678030303030303,
+            "high": 0.8197879858657244
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 1
+        }
+      },
+      {
+        "key": "m1-website-rules-only",
+        "label": "M1 – chỉ luật (tham số website, uniform 0.01)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.01,
+          "categoryMinSupport": 0.01,
+          "minConfidence": 0.2,
+          "policy": "specific-first",
+          "fallback": false
+        },
+        "fitMs": 8.09014100000013,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.20996441281138828,
+          "recall": 0.6106168446026099,
+          "hitRate": 0.6832740213523132,
+          "coverage": 0.5609756097560976,
+          "recommendedProducts": 23,
+          "ruleQueryRate": 0.9501779359430605,
+          "avgListLength": 3.9501779359430604,
+          "hierarchyRuleQueryRate": 0.8220640569395018
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.20996441281138828,
+            "low": 0.17375886524822723,
+            "high": 0.24459459459459543
+          },
+          "recall": {
+            "mean": 0.6106168446026099,
+            "low": 0.536967418546366,
+            "high": 0.6810344827586207
+          },
+          "hit": {
+            "mean": 0.6832740213523132,
+            "low": 0.602996254681648,
+            "high": 0.7546468401486989
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 1,
+          "coverage": 0.024390243902439025,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 0
+        }
+      },
+      {
+        "key": "m1-website-with-fallback",
+        "label": "M1 + fallback (tham số website, uniform)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.01,
+          "categoryMinSupport": 0.01,
+          "minConfidence": 0.2,
+          "policy": "specific-first",
+          "fallback": true
+        },
+        "fitMs": 8.284808999999996,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2113879003558723,
+          "recall": 0.6141755634638199,
+          "hitRate": 0.6903914590747331,
+          "coverage": 0.8292682926829268,
+          "recommendedProducts": 34,
+          "ruleQueryRate": 0.9501779359430605,
+          "avgListLength": 5,
+          "hierarchyRuleQueryRate": 0.8220640569395018
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2113879003558723,
+            "low": 0.17517730496453932,
+            "high": 0.24459459459459543
+          },
+          "recall": {
+            "mean": 0.6141755634638199,
+            "low": 0.5416666666666666,
+            "high": 0.6840659340659341
+          },
+          "hit": {
+            "mean": 0.6903914590747331,
+            "low": 0.6123188405797102,
+            "high": 0.7624113475177305
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 1
+        }
+      },
+      {
+        "key": "m1-rules-only",
+        "label": "M1 – chỉ luật (tham số validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first",
+          "fallback": false
+        },
+        "fitMs": 12.44778999999994,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2576512455516021,
+          "recall": 0.7455516014234874,
+          "hitRate": 0.7758007117437722,
+          "coverage": 0.7804878048780488,
+          "recommendedProducts": 32,
+          "ruleQueryRate": 0.99644128113879,
+          "avgListLength": 4.750889679715303,
+          "hierarchyRuleQueryRate": 0.597864768683274
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2576512455516021,
+            "low": 0.2181132075471703,
+            "high": 0.3026845637583901
+          },
+          "recall": {
+            "mean": 0.7455516014234874,
+            "low": 0.6780045351473922,
+            "high": 0.8072916666666665
+          },
+          "hit": {
+            "mean": 0.7758007117437722,
+            "low": 0.7071428571428572,
+            "high": 0.8391608391608392
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 1,
+          "coverage": 0.07317073170731707,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 0
+        }
+      },
+      {
+        "key": "m1-with-fallback",
+        "label": "M1 + fallback (tham số validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first",
+          "fallback": true
+        },
+        "fitMs": 12.970868999999993,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2590747330960861,
+          "recall": 0.7491103202846974,
+          "hitRate": 0.7829181494661922,
+          "coverage": 0.8536585365853658,
+          "recommendedProducts": 35,
+          "ruleQueryRate": 0.99644128113879,
+          "avgListLength": 5,
+          "hierarchyRuleQueryRate": 0.597864768683274
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2590747330960861,
+            "low": 0.2204379562043801,
+            "high": 0.3027777777777779
+          },
+          "recall": {
+            "mean": 0.7491103202846974,
+            "low": 0.6820330969267139,
+            "high": 0.8103233830845772
+          },
+          "hit": {
+            "mean": 0.7829181494661922,
+            "low": 0.7142857142857143,
+            "high": 0.8456375838926175
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 1
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "a": "m1-with-fallback",
+        "b": "current-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.20492289442467376,
+            "low": 0.14918414918414918,
+            "high": 0.26851851851851855
+          },
+          "hit": {
+            "mean": 0.16725978647686832,
+            "low": 0.1134020618556701,
+            "high": 0.2313167259786477
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        }
+      },
+      {
+        "a": "m1-with-fallback",
+        "b": "tuned-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.037366548042704624,
+            "low": 0.01263537906137184,
+            "high": 0.06690140845070422
+          },
+          "hit": {
+            "mean": 0.03202846975088968,
+            "low": 0.0034482758620689655,
+            "high": 0.0636042402826855
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        }
+      },
+      {
+        "a": "m1-website-with-fallback",
+        "b": "current-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.06998813760379598,
+            "low": 0.041375291375291376,
+            "high": 0.10074626865671642
+          },
+          "hit": {
+            "mean": 0.07473309608540925,
+            "low": 0.03571428571428571,
+            "high": 0.11194029850746269
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        }
+      },
+      {
+        "a": "m1-rules-only",
+        "b": "tuned-rules-only",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.04448398576512456,
+            "low": 0.02158273381294964,
+            "high": 0.07222222222222222
+          },
+          "hit": {
+            "mean": 0.046263345195729534,
+            "low": 0.02142857142857143,
+            "high": 0.07420494699646643
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        }
+      }
+    ],
+    "algorithmCheck": [
+      {
+        "params": {
+          "productMinSupport": 0.01,
+          "categoryMinSupport": 0.01,
+          "minConfidence": 0.2,
+          "policy": "specific-first"
+        },
+        "identical": true,
+        "rulesIdentical": true,
+        "mismatches": 0,
+        "queries": 411,
+        "timings": {
+          "apriori": {
+            "medianFitMs": 13.011565999999902,
+            "itemsets": 210,
+            "rules": 190
+          },
+          "fpgrowth": {
+            "medianFitMs": 5.343091000000186,
+            "itemsets": 210,
+            "rules": 190
+          }
+        }
+      },
+      {
+        "params": {
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first"
+        },
+        "identical": true,
+        "rulesIdentical": true,
+        "mismatches": 0,
+        "queries": 411,
+        "timings": {
+          "apriori": {
+            "medianFitMs": 21.493533999999954,
+            "itemsets": 500,
+            "rules": 350
+          },
+          "fpgrowth": {
+            "medianFitMs": 10.310502000000042,
+            "itemsets": 500,
+            "rules": 350
+          }
+        }
+      }
+    ],
+    "miningStats": {
+      "selected": {
+        "productMinSupport": 0.002,
+        "categoryMinSupport": 0.1,
+        "minConfidence": 0.05,
+        "policy": "specific-first"
+      },
+      "thresholds": {
+        "strategy": "reduced",
+        "byLevel": {
+          "1": 0.1,
+          "2": 0.002
+        },
+        "groups": [],
+        "lowest": 0.002
+      },
+      "stats": {
+        "transactions": 800,
+        "avgFlatLength": 1.825,
+        "avgExtendedLength": 3.435,
+        "maxExtendedLength": 10,
+        "minedAtLowest": 1884,
+        "trivialRemoved": 1343,
+        "belowOwnThreshold": 41,
+        "frequent": 500,
+        "frequentByType": {
+          "level-1": 9,
+          "level-2": 170,
+          "mixed": 321
+        },
+        "rules": 350,
+        "rulesByType": {
+          "mixed": 208,
+          "level-2": 138,
+          "level-1": 4
+        },
+        "constraints": null,
+        "extendMs": 0.7209280000001854,
+        "miningMs": 4.34279000000015,
+        "postProcessMs": 1.5971360000000914
+      },
+      "usableRules": 213,
+      "usableByType": {
+        "mixed": 91,
+        "level-2": 118,
+        "level-1": 4
+      },
+      "redundantRules": 10,
+      "redundantExamples": [
+        {
+          "rule": "P:c25e7d847a826f0d33ebf13c ⇒ C:7a61b67bb5d62303f03d66bd",
+          "ancestor": "C:a91f51a581b14144c57d1426 ⇒ C:7a61b67bb5d62303f03d66bd",
+          "support": 0.02,
+          "expectedSupport": 0.019930555555555556,
+          "confidence": 0.45714285714285713,
+          "expectedConfidence": 0.45555555555555555
+        },
+        {
+          "rule": "P:60c652c7745f465881b97425 ⇒ P:e4f05569b4c3beeb0423c128",
+          "ancestor": "C:a91f51a581b14144c57d1426 ⇒ P:e4f05569b4c3beeb0423c128",
+          "support": 0.01125,
+          "expectedSupport": 0.0115,
+          "confidence": 0.375,
+          "expectedConfidence": 0.38333333333333336
+        },
+        {
+          "rule": "P:a722e1dbe222db65e1854e8e ⇒ C:a91f51a581b14144c57d1426",
+          "ancestor": "C:7a61b67bb5d62303f03d66bd ⇒ C:a91f51a581b14144c57d1426",
+          "support": 0.03,
+          "expectedSupport": 0.03178294573643411,
+          "confidence": 0.3,
+          "expectedConfidence": 0.3178294573643411
+        }
+      ],
+      "flatRuleCount": 505
+    }
+  },
+  "m2": {
+    "dataset": {
+      "name": "GR2-demo (tái tạo offline)",
+      "generatorVersion": null,
+      "profile": null,
+      "seed": 20261026,
+      "checksum": "d1eb602b9280f67944583f56b7e9f832539a7925",
+      "orders": 1000,
+      "products": 41
+    },
+    "split": {
+      "train": 700,
+      "validation": 100,
+      "test": 200,
+      "testQueries": 281
+    },
+    "rare": {
+      "products": [
+        "03654b466bb61b3645170169"
+      ],
+      "count": 1,
+      "limit": 4
+    },
+    "tuning": {
+      "flat": {
+        "selected": {
+          "minSupport": 0.003,
+          "minConfidence": 0.05
+        },
+        "onGridEdge": []
+      },
+      "m1": {
+        "selected": {
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first"
+        },
+        "onGridEdge": [
+          "sup sản phẩm ở giá trị nhỏ nhất của lưới",
+          "sup danh mục ở giá trị lớn nhất của lưới"
+        ]
+      },
+      "m2Flat": {
+        "selected": {
+          "minSupport": 0.003,
+          "minConfidence": 0.05
+        },
+        "onGridEdge": []
+      },
+      "m2M1": {
+        "selected": {
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first"
+        },
+        "onGridEdge": [
+          "sup sản phẩm ở giá trị nhỏ nhất của lưới"
+        ]
+      }
+    },
+    "results": [
+      {
+        "key": "current-with-fallback",
+        "label": "Hệ thống hiện tại – luật + fallback",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.01,
+          "minConfidence": 0.2,
+          "fallback": true
+        },
+        "fitMs": 2.2712060000003476,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.19288256227758035,
+          "recall": 0.5441874258600237,
+          "hitRate": 0.6156583629893239,
+          "coverage": 0.975609756097561,
+          "recommendedProducts": 40,
+          "ruleQueryRate": 0.7686832740213523,
+          "avgListLength": 5,
+          "plausibleItemRate": 0.7117437722419928,
+          "allPlausibleQueryRate": 0.41637010676156583
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.19288256227758035,
+            "low": 0.1585185185185187,
+            "high": 0.22905405405405457
+          },
+          "recall": {
+            "mean": 0.5441874258600237,
+            "low": 0.4720216606498196,
+            "high": 0.6196868008948546
+          },
+          "hit": {
+            "mean": 0.6156583629893239,
+            "low": 0.5428571428571428,
+            "high": 0.6958041958041958
+          },
+          "plausible": {
+            "mean": 0.7117437722419934,
+            "low": 0.675092936802975,
+            "high": 0.7459649122807025
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "plausibleItemRate": 0.4,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 1
+        },
+        "violations": {
+          "A2-điện-thoại⇒điện-thoại": 280,
+          "A3-không-tương-thích": 125
+        }
+      },
+      {
+        "key": "tuned-with-fallback",
+        "label": "Luật một cấp + fallback (validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.003,
+          "minConfidence": 0.05,
+          "fallback": true
+        },
+        "fitMs": 2.2954509999999573,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2519572953736661,
+          "recall": 0.7117437722419928,
+          "hitRate": 0.7508896797153025,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "plausibleItemRate": 0.7857651245551601,
+          "allPlausibleQueryRate": 0.47686832740213525
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2519572953736661,
+            "low": 0.2116363636363641,
+            "high": 0.2979020979020982
+          },
+          "recall": {
+            "mean": 0.7117437722419928,
+            "low": 0.6388888888888888,
+            "high": 0.7804136253041362
+          },
+          "hit": {
+            "mean": 0.7508896797153025,
+            "low": 0.678030303030303,
+            "high": 0.8197879858657244
+          },
+          "plausible": {
+            "mean": 0.7857651245551608,
+            "low": 0.7545126353790622,
+            "high": 0.8176056338028181
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "plausibleItemRate": 0.4,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 1
+        },
+        "violations": {
+          "A2-điện-thoại⇒điện-thoại": 218,
+          "A3-không-tương-thích": 83
+        }
+      },
+      {
+        "key": "m1-with-fallback",
+        "label": "M1 + fallback (validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first",
+          "fallback": true
+        },
+        "fitMs": 9.275153000000046,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2590747330960861,
+          "recall": 0.7491103202846974,
+          "hitRate": 0.7829181494661922,
+          "coverage": 0.8536585365853658,
+          "recommendedProducts": 35,
+          "ruleQueryRate": 0.99644128113879,
+          "avgListLength": 5,
+          "plausibleItemRate": 0.8170818505338078,
+          "allPlausibleQueryRate": 0.47686832740213525
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2590747330960861,
+            "low": 0.2204379562043801,
+            "high": 0.3027777777777779
+          },
+          "recall": {
+            "mean": 0.7491103202846974,
+            "low": 0.6820330969267139,
+            "high": 0.8103233830845772
+          },
+          "hit": {
+            "mean": 0.7829181494661922,
+            "low": 0.7142857142857143,
+            "high": 0.8456375838926175
+          },
+          "plausible": {
+            "mean": 0.8170818505338084,
+            "low": 0.7908127208480574,
+            "high": 0.8402930402930413
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "plausibleItemRate": 0.4,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 1
+        },
+        "violations": {
+          "A3-không-tương-thích": 213,
+          "A2-điện-thoại⇒điện-thoại": 44
+        }
+      },
+      {
+        "key": "m2-flat-rules-only",
+        "label": "M2 một cấp – chỉ luật (validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.003,
+          "minConfidence": 0.05,
+          "fallback": false,
+          "mode": "push"
+        },
+        "fitMs": 1.928385000000162,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2476868327402141,
+          "recall": 0.7010676156583628,
+          "hitRate": 0.7295373665480427,
+          "coverage": 0.6585365853658537,
+          "recommendedProducts": 27,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 3.6156583629893237,
+          "plausibleItemRate": 1,
+          "allPlausibleQueryRate": 1
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2476868327402141,
+            "low": 0.20656934306569386,
+            "high": 0.29328859060402773
+          },
+          "recall": {
+            "mean": 0.7010676156583628,
+            "low": 0.6260762607626076,
+            "high": 0.7718120805369127
+          },
+          "hit": {
+            "mean": 0.7295373665480427,
+            "low": 0.6534296028880866,
+            "high": 0.8020833333333334
+          },
+          "plausible": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0,
+          "plausibleItemRate": 1,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 0
+        },
+        "violations": {}
+      },
+      {
+        "key": "m2-flat-with-fallback",
+        "label": "M2 một cấp + fallback có ràng buộc (validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "minSupport": 0.003,
+          "minConfidence": 0.05,
+          "fallback": true,
+          "mode": "push"
+        },
+        "fitMs": 2.085012000000006,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.25765124555160207,
+          "recall": 0.7319098457888493,
+          "hitRate": 0.7615658362989324,
+          "coverage": 0.6585365853658537,
+          "recommendedProducts": 27,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "plausibleItemRate": 1,
+          "allPlausibleQueryRate": 1
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.25765124555160207,
+            "low": 0.2160000000000005,
+            "high": 0.30301003344481653
+          },
+          "recall": {
+            "mean": 0.7319098457888493,
+            "low": 0.6611519607843137,
+            "high": 0.7986857825567503
+          },
+          "hit": {
+            "mean": 0.7615658362989324,
+            "low": 0.6902985074626866,
+            "high": 0.8286713286713286
+          },
+          "plausible": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "plausibleItemRate": 1,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            },
+            "hit": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          },
+          "rareProductsRecommended": 0
+        },
+        "violations": {}
+      },
+      {
+        "key": "m2-m1-rules-only",
+        "label": "M2 + M1 – chỉ luật (validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first",
+          "fallback": false,
+          "mode": "push"
+        },
+        "fitMs": 5.425425000000359,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2583629893238441,
+          "recall": 0.7491103202846974,
+          "hitRate": 0.7793594306049823,
+          "coverage": 0.6829268292682927,
+          "recommendedProducts": 28,
+          "ruleQueryRate": 0.9786476868327402,
+          "avgListLength": 4.384341637010676,
+          "plausibleItemRate": 1,
+          "allPlausibleQueryRate": 1
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2583629893238441,
+            "low": 0.218656716417911,
+            "high": 0.3016835016835026
+          },
+          "recall": {
+            "mean": 0.7491103202846974,
+            "low": 0.6810035842293906,
+            "high": 0.8105515587529977
+          },
+          "hit": {
+            "mean": 0.7793594306049823,
+            "low": 0.7095588235294118,
+            "high": 0.8426573426573427
+          },
+          "plausible": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.04878048780487805,
+          "plausibleItemRate": 1,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 0
+        },
+        "violations": {}
+      },
+      {
+        "key": "m2-m1-with-fallback",
+        "label": "M2 + M1 + fallback có ràng buộc (validation)",
+        "params": {
+          "algorithm": "fpgrowth",
+          "productMinSupport": 0.002,
+          "categoryMinSupport": 0.1,
+          "minConfidence": 0.05,
+          "policy": "specific-first",
+          "fallback": true,
+          "mode": "push"
+        },
+        "fitMs": 5.645829999999933,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2604982206405701,
+          "recall": 0.7562277580071174,
+          "hitRate": 0.7900355871886121,
+          "coverage": 0.6829268292682927,
+          "recommendedProducts": 28,
+          "ruleQueryRate": 0.9786476868327402,
+          "avgListLength": 5,
+          "plausibleItemRate": 1,
+          "allPlausibleQueryRate": 1
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2604982206405701,
+            "low": 0.2216417910447767,
+            "high": 0.3034246575342471
+          },
+          "recall": {
+            "mean": 0.7562277580071174,
+            "low": 0.6931034482758621,
+            "high": 0.8159722222222221
+          },
+          "hit": {
+            "mean": 0.7900355871886121,
+            "low": 0.723404255319149,
+            "high": 0.8503649635036497
+          },
+          "plausible": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "orders": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "hierarchyRuleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "plausibleItemRate": 1,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            },
+            "hit": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          },
+          "rareProductsRecommended": 0
+        },
+        "violations": {}
+      }
+    ],
+    "comparisons": [
+      {
+        "a": "m2-flat-with-fallback",
+        "b": "tuned-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.020166073546856466,
+            "low": 0.0005787037037037048,
+            "high": 0.03980099502487563
+          },
+          "hit": {
+            "mean": 0.010676156583629894,
+            "low": -0.017361111111111112,
+            "high": 0.034722222222222224
+          },
+          "precision": {
+            "mean": 0.005693950177935943,
+            "low": -0.0007462686567164179,
+            "high": 0.012203389830508478
+          },
+          "plausible": {
+            "mean": 0.21423487544484002,
+            "low": 0.18248175182481774,
+            "high": 0.24548736462093884
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "plausible": {
+            "mean": 0.6,
+            "low": 0.6,
+            "high": 0.6
+          }
+        }
+      },
+      {
+        "a": "m2-m1-with-fallback",
+        "b": "m1-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.0071174377224199285,
+            "low": -0.008620689655172414,
+            "high": 0.023178807947019868
+          },
+          "hit": {
+            "mean": 0.0071174377224199285,
+            "low": -0.020066889632107024,
+            "high": 0.03260869565217391
+          },
+          "precision": {
+            "mean": 0.001423487544483986,
+            "low": -0.004013377926421404,
+            "high": 0.006521739130434782
+          },
+          "plausible": {
+            "mean": 0.18291814946619225,
+            "low": 0.1598566308243729,
+            "high": 0.20931899641577065
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "plausible": {
+            "mean": 0.6,
+            "low": 0.6,
+            "high": 0.6
+          }
+        }
+      },
+      {
+        "a": "m2-m1-with-fallback",
+        "b": "tuned-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.04448398576512456,
+            "low": 0.01607142857142857,
+            "high": 0.07705479452054795
+          },
+          "hit": {
+            "mean": 0.03914590747330961,
+            "low": 0.0035714285714285713,
+            "high": 0.07534246575342465
+          },
+          "precision": {
+            "mean": 0.008540925266903913,
+            "low": 0.0014084507042253524,
+            "high": 0.01577060931899642
+          },
+          "plausible": {
+            "mean": 0.21423487544484002,
+            "low": 0.18248175182481774,
+            "high": 0.24548736462093884
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "precision": {
+            "mean": 0.2,
+            "low": 0.2,
+            "high": 0.2
+          },
+          "plausible": {
+            "mean": 0.6,
+            "low": 0.6,
+            "high": 0.6
+          }
+        }
+      },
+      {
+        "a": "m2-flat-with-fallback",
+        "b": "current-with-fallback",
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.18772241992882563,
+            "low": 0.13274853801169592,
+            "high": 0.24703440094899165
+          },
+          "hit": {
+            "mean": 0.14590747330960854,
+            "low": 0.09252669039145907,
+            "high": 0.20357142857142857
+          },
+          "precision": {
+            "mean": 0.06476868327402127,
+            "low": 0.04210526315789474,
+            "high": 0.08881118881118871
+          },
+          "plausible": {
+            "mean": 0.28825622775800724,
+            "low": 0.25409252669039173,
+            "high": 0.3251748251748254
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "plausible": {
+            "mean": 0.6,
+            "low": 0.6,
+            "high": 0.6
+          }
+        }
+      }
+    ],
+    "constraintCheck": {
+      "identical": {
+        "flat": true,
+        "multilevel": true
+      },
+      "results": {
+        "flat": {
+          "apriori-push": {
+            "itemsetsSha": "e363edcc2e5c49619f00a6397ba45704804f35cf",
+            "itemsets": 98,
+            "rules": 116,
+            "listsSha": "3ae1a79d12d37cf6ce92a71a3ad7f4dd52bc6563",
+            "medianMiningMs": 1.4442639999997482,
+            "stats": {
+              "totalCandidates": 328,
+              "candidatesGenerated": 824,
+              "prunedByConstraint": 496,
+              "conditionalTrees": null,
+              "prunedPatterns": null,
+              "prunedBaseItems": null
+            }
+          },
+          "apriori-post": {
+            "itemsetsSha": "e363edcc2e5c49619f00a6397ba45704804f35cf",
+            "itemsets": 98,
+            "rules": 116,
+            "listsSha": "3ae1a79d12d37cf6ce92a71a3ad7f4dd52bc6563",
+            "medianMiningMs": 1.7614560000001802,
+            "stats": {
+              "totalCandidates": 839,
+              "candidatesGenerated": null,
+              "prunedByConstraint": null,
+              "conditionalTrees": null,
+              "prunedPatterns": null,
+              "prunedBaseItems": null
+            }
+          },
+          "fpgrowth-push": {
+            "itemsetsSha": "e363edcc2e5c49619f00a6397ba45704804f35cf",
+            "itemsets": 98,
+            "rules": 116,
+            "listsSha": "3ae1a79d12d37cf6ce92a71a3ad7f4dd52bc6563",
+            "medianMiningMs": 0.8338979999998628,
+            "stats": {
+              "totalCandidates": null,
+              "candidatesGenerated": null,
+              "prunedByConstraint": null,
+              "conditionalTrees": 88,
+              "prunedPatterns": 0,
+              "prunedBaseItems": 146
+            }
+          },
+          "fpgrowth-post": {
+            "itemsetsSha": "e363edcc2e5c49619f00a6397ba45704804f35cf",
+            "itemsets": 98,
+            "rules": 116,
+            "listsSha": "3ae1a79d12d37cf6ce92a71a3ad7f4dd52bc6563",
+            "medianMiningMs": 0.9942160000000513,
+            "stats": {
+              "totalCandidates": null,
+              "candidatesGenerated": null,
+              "prunedByConstraint": null,
+              "conditionalTrees": 101,
+              "prunedPatterns": null,
+              "prunedBaseItems": null
+            }
+          }
+        },
+        "multilevel": {
+          "apriori-push": {
+            "itemsetsSha": "632c5d1762803fd28ce45bba6edddcd14f78fe73",
+            "itemsets": 199,
+            "rules": 304,
+            "listsSha": "fdc6eaf308ba4872cb93c818a92a05cf8fc5fef4",
+            "medianMiningMs": 3.9464319999997315,
+            "stats": {
+              "totalCandidates": 563,
+              "candidatesGenerated": 1451,
+              "prunedByConstraint": 888,
+              "conditionalTrees": null,
+              "prunedPatterns": null,
+              "prunedBaseItems": null
+            }
+          },
+          "apriori-post": {
+            "itemsetsSha": "632c5d1762803fd28ce45bba6edddcd14f78fe73",
+            "itemsets": 199,
+            "rules": 304,
+            "listsSha": "fdc6eaf308ba4872cb93c818a92a05cf8fc5fef4",
+            "medianMiningMs": 14.608082000000195,
+            "stats": {
+              "totalCandidates": 2936,
+              "candidatesGenerated": null,
+              "prunedByConstraint": null,
+              "conditionalTrees": null,
+              "prunedPatterns": null,
+              "prunedBaseItems": null
+            }
+          },
+          "fpgrowth-push": {
+            "itemsetsSha": "632c5d1762803fd28ce45bba6edddcd14f78fe73",
+            "itemsets": 199,
+            "rules": 304,
+            "listsSha": "fdc6eaf308ba4872cb93c818a92a05cf8fc5fef4",
+            "medianMiningMs": 2.3135589999997137,
+            "stats": {
+              "totalCandidates": null,
+              "candidatesGenerated": null,
+              "prunedByConstraint": null,
+              "conditionalTrees": 207,
+              "prunedPatterns": 7,
+              "prunedBaseItems": 945
+            }
+          },
+          "fpgrowth-post": {
+            "itemsetsSha": "632c5d1762803fd28ce45bba6edddcd14f78fe73",
+            "itemsets": 199,
+            "rules": 304,
+            "listsSha": "fdc6eaf308ba4872cb93c818a92a05cf8fc5fef4",
+            "medianMiningMs": 3.2859070000004067,
+            "stats": {
+              "totalCandidates": null,
+              "candidatesGenerated": null,
+              "prunedByConstraint": null,
+              "conditionalTrees": 353,
+              "prunedPatterns": null,
+              "prunedBaseItems": null
+            }
+          }
+        }
+      },
+      "timingRuns": 5
+    }
+  },
+  "m3": {
+    "dataset": {
+      "name": "GR2-demo (tái tạo offline)",
+      "generatorVersion": null,
+      "profile": null,
+      "seed": 20261026,
+      "checksum": "d1eb602b9280f67944583f56b7e9f832539a7925",
+      "orders": 1000,
+      "products": 41
+    },
+    "rare": {
+      "count": 1
+    },
+    "baseParams": {
+      "flat": {
+        "minSupport": 0.003,
+        "minConfidence": 0.05
+      },
+      "m1": {
+        "productMinSupport": 0.002,
+        "categoryMinSupport": 0.1,
+        "minConfidence": 0.05,
+        "policy": "specific-first"
+      },
+      "m2-flat": {
+        "minSupport": 0.003,
+        "minConfidence": 0.05
+      },
+      "m2-m1": {
+        "productMinSupport": 0.002,
+        "categoryMinSupport": 0.1,
+        "minConfidence": 0.05,
+        "policy": "specific-first"
+      }
+    },
+    "tuning": {
+      "flat": {
+        "R": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "C": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "families": {
+          "kulc-ir": {
+            "strategy": "kulc-ir",
+            "beta": 0.5,
+            "gamma": 0,
+            "lambda": 1
+          },
+          "popularity": {
+            "strategy": "popularity",
+            "beta": 0,
+            "gamma": 0.25,
+            "lambda": 1
+          },
+          "diversified": {
+            "strategy": "native",
+            "beta": 0,
+            "gamma": 0,
+            "lambda": 0.9
+          }
+        }
+      },
+      "m2-flat": {
+        "R": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.75
+        },
+        "C": {
+          "strategy": "kulc-ir",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.75
+        },
+        "families": null
+      },
+      "m1": {
+        "R": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "C": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "families": null
+      },
+      "m2-m1": {
+        "R": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "C": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "families": null
+      }
+    },
+    "results": [
+      {
+        "key": "current",
+        "label": "Hệ thống hiện tại (luật + fallback)",
+        "base": null,
+        "rank": null,
+        "rankMsPerList": null,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.19288256227758035,
+          "recall": 0.5441874258600237,
+          "hitRate": 0.6156583629893239,
+          "coverage": 0.975609756097561,
+          "recommendedProducts": 40,
+          "ruleQueryRate": 0.7686832740213523,
+          "avgListLength": 5,
+          "categoryDiversity": 0.5601423487544464,
+          "ild": 0.6829181494661931,
+          "ruleSlotShare": 0.4619217081850534,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.7117437722419928,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.19288256227758035,
+            "low": 0.1585185185185187,
+            "high": 0.22905405405405457
+          },
+          "recall": {
+            "mean": 0.5441874258600237,
+            "low": 0.4720216606498196,
+            "high": 0.6196868008948546
+          },
+          "hit": {
+            "mean": 0.6156583629893239,
+            "low": 0.5428571428571428,
+            "high": 0.6958041958041958
+          },
+          "categoryDiversity": {
+            "mean": 0.5601423487544464,
+            "low": 0.543060498220639,
+            "high": 0.5765124555160122
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "flat:native",
+        "label": "Luật một cấp (xếp hạng gốc)",
+        "base": "flat",
+        "rank": {
+          "strategy": "native",
+          "lambda": 1
+        },
+        "rankMsPerList": 0.016266365853658586,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2519572953736661,
+          "recall": 0.7117437722419928,
+          "hitRate": 0.7508896797153025,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6370106761565825,
+          "ild": 0.7679715302491122,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.7857651245551601,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2519572953736661,
+            "low": 0.2116363636363641,
+            "high": 0.2979020979020982
+          },
+          "recall": {
+            "mean": 0.7117437722419928,
+            "low": 0.6388888888888888,
+            "high": 0.7804136253041362
+          },
+          "hit": {
+            "mean": 0.7508896797153025,
+            "low": 0.678030303030303,
+            "high": 0.8197879858657244
+          },
+          "categoryDiversity": {
+            "mean": 0.6370106761565825,
+            "low": 0.6188811188811177,
+            "high": 0.6548736462093855
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "flat:kulc-ir",
+        "label": "M3: Kulc × (1 − β·IR)",
+        "base": "flat",
+        "rank": {
+          "strategy": "kulc-ir",
+          "beta": 0.5,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.01660995121952377,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.25338078291815014,
+          "recall": 0.7212336892052194,
+          "hitRate": 0.7615658362989324,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6370106761565825,
+          "ild": 0.7679715302491122,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.7857651245551601,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.25338078291815014,
+            "low": 0.21292775665399286,
+            "high": 0.2979729729729734
+          },
+          "recall": {
+            "mean": 0.7212336892052194,
+            "low": 0.6497076023391811,
+            "high": 0.7891498881431767
+          },
+          "hit": {
+            "mean": 0.7615658362989324,
+            "low": 0.6872852233676976,
+            "high": 0.8322147651006712
+          },
+          "categoryDiversity": {
+            "mean": 0.6370106761565825,
+            "low": 0.6188811188811177,
+            "high": 0.6548736462093855
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "flat:popularity",
+        "label": "M3: phạt phổ biến conf × P(q)^−γ",
+        "base": "flat",
+        "rank": {
+          "strategy": "popularity",
+          "beta": 0,
+          "gamma": 0.25,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.014841073170739436,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2519572953736661,
+          "recall": 0.7117437722419928,
+          "hitRate": 0.7508896797153025,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6370106761565825,
+          "ild": 0.7679715302491122,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.7857651245551601,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2519572953736661,
+            "low": 0.2116363636363641,
+            "high": 0.2979020979020982
+          },
+          "recall": {
+            "mean": 0.7117437722419928,
+            "low": 0.6388888888888888,
+            "high": 0.7804136253041362
+          },
+          "hit": {
+            "mean": 0.7508896797153025,
+            "low": 0.678030303030303,
+            "high": 0.8197879858657244
+          },
+          "categoryDiversity": {
+            "mean": 0.6370106761565825,
+            "low": 0.6188811188811177,
+            "high": 0.6548736462093855
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "flat:diversified",
+        "label": "M3: đa dạng hóa danh mục (λ)",
+        "base": "flat",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.9
+        },
+        "rankMsPerList": 0.02827451219513378,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2526690391459081,
+          "recall": 0.7170818505338077,
+          "hitRate": 0.7544483985765125,
+          "coverage": 0.8292682926829268,
+          "recommendedProducts": 34,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.691814946619216,
+          "ild": 0.8263345195729555,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0.0014234875444839859,
+          "rareListRate": 0.0071174377224199285,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.802135231316726,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2526690391459081,
+            "low": 0.21167883211678856,
+            "high": 0.29791666666666716
+          },
+          "recall": {
+            "mean": 0.7170818505338077,
+            "low": 0.6456077015643802,
+            "high": 0.7825059101654847
+          },
+          "hit": {
+            "mean": 0.7544483985765125,
+            "low": 0.6798561151079137,
+            "high": 0.8229166666666666
+          },
+          "categoryDiversity": {
+            "mean": 0.691814946619216,
+            "low": 0.6775362318840565,
+            "high": 0.7068027210884349
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "flat:m3R",
+        "label": "M3-R (Recall tốt nhất)",
+        "base": "flat",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.01623287804877913,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2519572953736661,
+          "recall": 0.7117437722419928,
+          "hitRate": 0.7508896797153025,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6370106761565825,
+          "ild": 0.7679715302491122,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.7857651245551601,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2519572953736661,
+            "low": 0.2116363636363641,
+            "high": 0.2979020979020982
+          },
+          "recall": {
+            "mean": 0.7117437722419928,
+            "low": 0.6388888888888888,
+            "high": 0.7804136253041362
+          },
+          "hit": {
+            "mean": 0.7508896797153025,
+            "low": 0.678030303030303,
+            "high": 0.8197879858657244
+          },
+          "categoryDiversity": {
+            "mean": 0.6370106761565825,
+            "low": 0.6188811188811177,
+            "high": 0.6548736462093855
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "flat:m3C",
+        "label": "M3-C (Coverage, Recall ≥ tốt nhất − 0,5)",
+        "base": "flat",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.017562536585368122,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2519572953736661,
+          "recall": 0.7117437722419928,
+          "hitRate": 0.7508896797153025,
+          "coverage": 0.926829268292683,
+          "recommendedProducts": 38,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6370106761565825,
+          "ild": 0.7679715302491122,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.7857651245551601,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2519572953736661,
+            "low": 0.2116363636363641,
+            "high": 0.2979020979020982
+          },
+          "recall": {
+            "mean": 0.7117437722419928,
+            "low": 0.6388888888888888,
+            "high": 0.7804136253041362
+          },
+          "hit": {
+            "mean": 0.7508896797153025,
+            "low": 0.678030303030303,
+            "high": 0.8197879858657244
+          },
+          "categoryDiversity": {
+            "mean": 0.6370106761565825,
+            "low": 0.6188811188811177,
+            "high": 0.6548736462093855
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "m2-flat:native",
+        "label": "M2 một cấp (xếp hạng gốc)",
+        "base": "m2-flat",
+        "rank": {
+          "strategy": "native",
+          "lambda": 1
+        },
+        "rankMsPerList": 0.013814097560964179,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.25765124555160207,
+          "recall": 0.7319098457888493,
+          "hitRate": 0.7615658362989324,
+          "coverage": 0.6585365853658537,
+          "recommendedProducts": 27,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6768683274021341,
+          "ild": 0.8277580071174406,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0,
+          "rareListRate": 0,
+          "rareProductsRecommended": 0,
+          "plausibleItemRate": 1,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.25765124555160207,
+            "low": 0.2160000000000005,
+            "high": 0.30301003344481653
+          },
+          "recall": {
+            "mean": 0.7319098457888493,
+            "low": 0.6611519607843137,
+            "high": 0.7986857825567503
+          },
+          "hit": {
+            "mean": 0.7615658362989324,
+            "low": 0.6902985074626866,
+            "high": 0.8286713286713286
+          },
+          "categoryDiversity": {
+            "mean": 0.6768683274021341,
+            "low": 0.6635714285714273,
+            "high": 0.6896551724137928
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "m2-flat:m3R",
+        "label": "M2 một cấp + M3-R (Recall tốt nhất)",
+        "base": "m2-flat",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.75
+        },
+        "rankMsPerList": 0.014616439024393912,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.25622775800711806,
+          "recall": 0.7301304863582443,
+          "hitRate": 0.7651245551601423,
+          "coverage": 0.6585365853658537,
+          "recommendedProducts": 27,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.7174377224199289,
+          "ild": 0.8505338078291845,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0,
+          "rareListRate": 0,
+          "rareProductsRecommended": 0,
+          "plausibleItemRate": 1,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.25622775800711806,
+            "low": 0.21526717557251956,
+            "high": 0.30067114093959824
+          },
+          "recall": {
+            "mean": 0.7301304863582443,
+            "low": 0.6604708798017348,
+            "high": 0.7955326460481099
+          },
+          "hit": {
+            "mean": 0.7651245551601423,
+            "low": 0.6936619718309859,
+            "high": 0.8327759197324415
+          },
+          "categoryDiversity": {
+            "mean": 0.7174377224199289,
+            "low": 0.705839416058394,
+            "high": 0.7291044776119406
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "m2-flat:m3C",
+        "label": "M2 một cấp + M3-C (Coverage, Recall ≥ tốt nhất − 0,5)",
+        "base": "m2-flat",
+        "rank": {
+          "strategy": "kulc-ir",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.75
+        },
+        "rankMsPerList": 0.013940414634129322,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.25978647686832806,
+          "recall": 0.7455516014234874,
+          "hitRate": 0.7829181494661922,
+          "coverage": 0.6829268292682927,
+          "recommendedProducts": 28,
+          "ruleQueryRate": 0.9323843416370107,
+          "avgListLength": 5,
+          "categoryDiversity": 0.7174377224199289,
+          "ild": 0.8505338078291845,
+          "ruleSlotShare": 0.7231316725978648,
+          "rareSlotShare": 0,
+          "rareListRate": 0,
+          "rareProductsRecommended": 0,
+          "plausibleItemRate": 1,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.25978647686832806,
+            "low": 0.21947565543071185,
+            "high": 0.303010033444817
+          },
+          "recall": {
+            "mean": 0.7455516014234874,
+            "low": 0.6769323671497585,
+            "high": 0.8112659698025552
+          },
+          "hit": {
+            "mean": 0.7829181494661922,
+            "low": 0.7118055555555556,
+            "high": 0.8494983277591973
+          },
+          "categoryDiversity": {
+            "mean": 0.7174377224199289,
+            "low": 0.705839416058394,
+            "high": 0.7291044776119406
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 0,
+          "hitRate": 0,
+          "ruleQueryRate": 0,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 0,
+              "low": 0,
+              "high": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "m1:native",
+        "label": "M1 (xếp hạng gốc)",
+        "base": "m1",
+        "rank": {
+          "strategy": "native",
+          "lambda": 1
+        },
+        "rankMsPerList": 0.008789975609743567,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2590747330960861,
+          "recall": 0.7491103202846974,
+          "hitRate": 0.7829181494661922,
+          "coverage": 0.8536585365853658,
+          "recommendedProducts": 35,
+          "ruleQueryRate": 0.99644128113879,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6797153024911028,
+          "ild": 0.8135231316725994,
+          "ruleSlotShare": 0.9501779359430605,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.8170818505338078,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2590747330960861,
+            "low": 0.2204379562043801,
+            "high": 0.3027777777777779
+          },
+          "recall": {
+            "mean": 0.7491103202846974,
+            "low": 0.6820330969267139,
+            "high": 0.8103233830845772
+          },
+          "hit": {
+            "mean": 0.7829181494661922,
+            "low": 0.7142857142857143,
+            "high": 0.8456375838926175
+          },
+          "categoryDiversity": {
+            "mean": 0.6797153024911028,
+            "low": 0.6625899280575535,
+            "high": 0.6971014492753624
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          }
+        }
+      },
+      {
+        "key": "m1:m3R",
+        "label": "M1 + M3-R (Recall tốt nhất)",
+        "base": "m1",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.006653048780496713,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2590747330960861,
+          "recall": 0.7491103202846974,
+          "hitRate": 0.7829181494661922,
+          "coverage": 0.8536585365853658,
+          "recommendedProducts": 35,
+          "ruleQueryRate": 0.99644128113879,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6797153024911028,
+          "ild": 0.8135231316725994,
+          "ruleSlotShare": 0.9501779359430605,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.8170818505338078,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2590747330960861,
+            "low": 0.2204379562043801,
+            "high": 0.3027777777777779
+          },
+          "recall": {
+            "mean": 0.7491103202846974,
+            "low": 0.6820330969267139,
+            "high": 0.8103233830845772
+          },
+          "hit": {
+            "mean": 0.7829181494661922,
+            "low": 0.7142857142857143,
+            "high": 0.8456375838926175
+          },
+          "categoryDiversity": {
+            "mean": 0.6797153024911028,
+            "low": 0.6625899280575535,
+            "high": 0.6971014492753624
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          }
+        }
+      },
+      {
+        "key": "m1:m3C",
+        "label": "M1 + M3-C (Coverage, Recall ≥ tốt nhất − 0,5)",
+        "base": "m1",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.007571658536595883,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2590747330960861,
+          "recall": 0.7491103202846974,
+          "hitRate": 0.7829181494661922,
+          "coverage": 0.8536585365853658,
+          "recommendedProducts": 35,
+          "ruleQueryRate": 0.99644128113879,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6797153024911028,
+          "ild": 0.8135231316725994,
+          "ruleSlotShare": 0.9501779359430605,
+          "rareSlotShare": 0.002135231316725979,
+          "rareListRate": 0.010676156583629894,
+          "rareProductsRecommended": 1,
+          "plausibleItemRate": 0.8170818505338078,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2590747330960861,
+            "low": 0.2204379562043801,
+            "high": 0.3027777777777779
+          },
+          "recall": {
+            "mean": 0.7491103202846974,
+            "low": 0.6820330969267139,
+            "high": 0.8103233830845772
+          },
+          "hit": {
+            "mean": 0.7829181494661922,
+            "low": 0.7142857142857143,
+            "high": 0.8456375838926175
+          },
+          "categoryDiversity": {
+            "mean": 0.6797153024911028,
+            "low": 0.6625899280575535,
+            "high": 0.6971014492753624
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          }
+        }
+      },
+      {
+        "key": "m2-m1:native",
+        "label": "M2 + M1 (xếp hạng gốc)",
+        "base": "m2-m1",
+        "rank": {
+          "strategy": "native",
+          "lambda": 1
+        },
+        "rankMsPerList": 0.011529219512184925,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2604982206405701,
+          "recall": 0.7562277580071174,
+          "hitRate": 0.7900355871886121,
+          "coverage": 0.6829268292682927,
+          "recommendedProducts": 28,
+          "ruleQueryRate": 0.9786476868327402,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6384341637010661,
+          "ild": 0.7914590747330976,
+          "ruleSlotShare": 0.8768683274021353,
+          "rareSlotShare": 0,
+          "rareListRate": 0,
+          "rareProductsRecommended": 0,
+          "plausibleItemRate": 1,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2604982206405701,
+            "low": 0.2216417910447767,
+            "high": 0.3034246575342471
+          },
+          "recall": {
+            "mean": 0.7562277580071174,
+            "low": 0.6931034482758621,
+            "high": 0.8159722222222221
+          },
+          "hit": {
+            "mean": 0.7900355871886121,
+            "low": 0.723404255319149,
+            "high": 0.8503649635036497
+          },
+          "categoryDiversity": {
+            "mean": 0.6384341637010661,
+            "low": 0.6262172284644183,
+            "high": 0.6508960573476688
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          }
+        }
+      },
+      {
+        "key": "m2-m1:m3R",
+        "label": "M2 + M1 + M3-R (Recall tốt nhất)",
+        "base": "m2-m1",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.007923609756112344,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2604982206405701,
+          "recall": 0.7562277580071174,
+          "hitRate": 0.7900355871886121,
+          "coverage": 0.6829268292682927,
+          "recommendedProducts": 28,
+          "ruleQueryRate": 0.9786476868327402,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6384341637010661,
+          "ild": 0.7914590747330976,
+          "ruleSlotShare": 0.8768683274021353,
+          "rareSlotShare": 0,
+          "rareListRate": 0,
+          "rareProductsRecommended": 0,
+          "plausibleItemRate": 1,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2604982206405701,
+            "low": 0.2216417910447767,
+            "high": 0.3034246575342471
+          },
+          "recall": {
+            "mean": 0.7562277580071174,
+            "low": 0.6931034482758621,
+            "high": 0.8159722222222221
+          },
+          "hit": {
+            "mean": 0.7900355871886121,
+            "low": 0.723404255319149,
+            "high": 0.8503649635036497
+          },
+          "categoryDiversity": {
+            "mean": 0.6384341637010661,
+            "low": 0.6262172284644183,
+            "high": 0.6508960573476688
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          }
+        }
+      },
+      {
+        "key": "m2-m1:m3C",
+        "label": "M2 + M1 + M3-C (Coverage, Recall ≥ tốt nhất − 0,5)",
+        "base": "m2-m1",
+        "rank": {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1
+        },
+        "rankMsPerList": 0.007539975609755102,
+        "summary": {
+          "k": 5,
+          "queries": 281,
+          "orders": 114,
+          "precision": 0.2604982206405701,
+          "recall": 0.7562277580071174,
+          "hitRate": 0.7900355871886121,
+          "coverage": 0.6829268292682927,
+          "recommendedProducts": 28,
+          "ruleQueryRate": 0.9786476868327402,
+          "avgListLength": 5,
+          "categoryDiversity": 0.6384341637010661,
+          "ild": 0.7914590747330976,
+          "ruleSlotShare": 0.8768683274021353,
+          "rareSlotShare": 0,
+          "rareListRate": 0,
+          "rareProductsRecommended": 0,
+          "plausibleItemRate": 1,
+          "mislabeledFallback": 0
+        },
+        "ci": {
+          "precision": {
+            "mean": 0.2604982206405701,
+            "low": 0.2216417910447767,
+            "high": 0.3034246575342471
+          },
+          "recall": {
+            "mean": 0.7562277580071174,
+            "low": 0.6931034482758621,
+            "high": 0.8159722222222221
+          },
+          "hit": {
+            "mean": 0.7900355871886121,
+            "low": 0.723404255319149,
+            "high": 0.8503649635036497
+          },
+          "categoryDiversity": {
+            "mean": 0.6384341637010661,
+            "low": 0.6262172284644183,
+            "high": 0.6508960573476688
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": 1,
+          "hitRate": 1,
+          "ruleQueryRate": 1,
+          "coverage": 0.12195121951219512,
+          "ci": {
+            "recall": {
+              "mean": 1,
+              "low": 1,
+              "high": 1
+            }
+          }
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "a": "flat:m3R",
+        "b": "flat:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "flat:m3C",
+        "b": "flat:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m2-flat:m3R",
+        "b": "m2-flat:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": -0.0017793594306049825,
+            "low": -0.006944444444444446,
+            "high": 0.0039548022598870055
+          },
+          "hit": {
+            "mean": 0.0035587188612099642,
+            "low": 0,
+            "high": 0.01107011070110701
+          },
+          "precision": {
+            "mean": -0.0014234875444839852,
+            "low": -0.004240282685512366,
+            "high": 0.0014184397163120573
+          },
+          "categoryDiversity": {
+            "mean": 0.04056939501779357,
+            "low": 0.030604982206405704,
+            "high": 0.05017921146953399
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m2-flat:m3C",
+        "b": "m2-flat:native",
+        "coverageDiff": 0.024390243902439046,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.013641755634638196,
+            "low": -0.0023391812865497085,
+            "high": 0.031685678073510776
+          },
+          "hit": {
+            "mean": 0.021352313167259787,
+            "low": 0.006896551724137931,
+            "high": 0.039711191335740074
+          },
+          "precision": {
+            "mean": 0.0021352313167259797,
+            "low": -0.0036231884057971006,
+            "high": 0.008
+          },
+          "categoryDiversity": {
+            "mean": 0.04056939501779357,
+            "low": 0.030604982206405704,
+            "high": 0.05017921146953399
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m1:m3R",
+        "b": "m1:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m1:m3C",
+        "b": "m1:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m2-m1:m3R",
+        "b": "m2-m1:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m2-m1:m3C",
+        "b": "m2-m1:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "flat:kulc-ir",
+        "b": "flat:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.00948991696322657,
+            "low": -0.0011947431302270013,
+            "high": 0.023474178403755867
+          },
+          "hit": {
+            "mean": 0.010676156583629894,
+            "low": 0,
+            "high": 0.024734982332155476
+          },
+          "precision": {
+            "mean": 0.001423487544483986,
+            "low": -0.0013937282229965155,
+            "high": 0.004363636363636364
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "flat:popularity",
+        "b": "flat:native",
+        "coverageDiff": 0,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "flat:diversified",
+        "b": "flat:native",
+        "coverageDiff": -0.09756097560975618,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.005338078291814947,
+            "low": -0.007168458781362007,
+            "high": 0.020072992700729927
+          },
+          "hit": {
+            "mean": 0.0035587188612099642,
+            "low": -0.01773049645390071,
+            "high": 0.025089605734767026
+          },
+          "precision": {
+            "mean": 0.0007117437722419929,
+            "low": -0.0035460992907801418,
+            "high": 0.005017921146953405
+          },
+          "categoryDiversity": {
+            "mean": 0.054804270462633406,
+            "low": 0.040579710144927505,
+            "high": 0.07050359712230206
+          },
+          "rareShare": {
+            "mean": -0.0007117437722419929,
+            "low": -0.0022140221402214026,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "hit": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "precision": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "categoryDiversity": {
+            "mean": 0.20000000000000007,
+            "low": 0.20000000000000007,
+            "high": 0.20000000000000007
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m2-m1:m3R",
+        "b": "flat:native",
+        "coverageDiff": -0.24390243902439024,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.04448398576512456,
+            "low": 0.01607142857142857,
+            "high": 0.07705479452054795
+          },
+          "hit": {
+            "mean": 0.03914590747330961,
+            "low": 0.0035714285714285713,
+            "high": 0.07534246575342465
+          },
+          "precision": {
+            "mean": 0.008540925266903913,
+            "low": 0.0014084507042253524,
+            "high": 0.01577060931899642
+          },
+          "categoryDiversity": {
+            "mean": 0.001423487544483981,
+            "low": -0.012363636363636379,
+            "high": 0.01732851985559567
+          },
+          "rareShare": {
+            "mean": -0.002135231316725979,
+            "low": -0.004729729729729729,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "precision": {
+            "mean": 0.2,
+            "low": 0.2,
+            "high": 0.2
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      },
+      {
+        "a": "m2-m1:m3C",
+        "b": "flat:native",
+        "coverageDiff": -0.24390243902439024,
+        "all": {
+          "queries": 281,
+          "recall": {
+            "mean": 0.04448398576512456,
+            "low": 0.01607142857142857,
+            "high": 0.07705479452054795
+          },
+          "hit": {
+            "mean": 0.03914590747330961,
+            "low": 0.0035714285714285713,
+            "high": 0.07534246575342465
+          },
+          "precision": {
+            "mean": 0.008540925266903913,
+            "low": 0.0014084507042253524,
+            "high": 0.01577060931899642
+          },
+          "categoryDiversity": {
+            "mean": 0.001423487544483981,
+            "low": -0.012363636363636379,
+            "high": 0.01732851985559567
+          },
+          "rareShare": {
+            "mean": -0.002135231316725979,
+            "low": -0.004729729729729729,
+            "high": 0
+          }
+        },
+        "rare": {
+          "queries": 1,
+          "recall": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "hit": {
+            "mean": 1,
+            "low": 1,
+            "high": 1
+          },
+          "precision": {
+            "mean": 0.2,
+            "low": 0.2,
+            "high": 0.2
+          },
+          "categoryDiversity": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          },
+          "rareShare": {
+            "mean": 0,
+            "low": 0,
+            "high": 0
+          }
+        }
+      }
+    ],
+    "tradeoff": {
+      "flat": [
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1,
+          "validation": {
+            "recall": 0.8179487179487179,
+            "coverage": 0.8780487804878049
+          },
+          "test": {
+            "recall": 0.7117437722419928,
+            "coverage": 0.926829268292683,
+            "categoryDiversity": 0.6370106761565825,
+            "rareSlotShare": 0.002135231316725979
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.9,
+          "validation": {
+            "recall": 0.8179487179487179,
+            "coverage": 0.8292682926829268
+          },
+          "test": {
+            "recall": 0.7170818505338077,
+            "coverage": 0.8292682926829268,
+            "categoryDiversity": 0.691814946619216,
+            "rareSlotShare": 0.0014234875444839859
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.75,
+          "validation": {
+            "recall": 0.8102564102564103,
+            "coverage": 0.7317073170731707
+          },
+          "test": {
+            "recall": 0.7354685646500593,
+            "coverage": 0.7560975609756098,
+            "categoryDiversity": 0.816370106761567,
+            "rareSlotShare": 0
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.5,
+          "validation": {
+            "recall": 0.8102564102564103,
+            "coverage": 0.7317073170731707
+          },
+          "test": {
+            "recall": 0.7372479240806643,
+            "coverage": 0.7560975609756098,
+            "categoryDiversity": 0.8256227758007127,
+            "rareSlotShare": 0
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.25,
+          "validation": {
+            "recall": 0.8102564102564103,
+            "coverage": 0.7317073170731707
+          },
+          "test": {
+            "recall": 0.7372479240806643,
+            "coverage": 0.7560975609756098,
+            "categoryDiversity": 0.8256227758007127,
+            "rareSlotShare": 0
+          }
+        }
+      ],
+      "m2-m1": [
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 1,
+          "validation": {
+            "recall": 0.8256410256410256,
+            "coverage": 0.7073170731707317
+          },
+          "test": {
+            "recall": 0.7562277580071174,
+            "coverage": 0.6829268292682927,
+            "categoryDiversity": 0.6384341637010661,
+            "rareSlotShare": 0
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.9,
+          "validation": {
+            "recall": 0.8250000000000001,
+            "coverage": 0.7073170731707317
+          },
+          "test": {
+            "recall": 0.7511862396204032,
+            "coverage": 0.6829268292682927,
+            "categoryDiversity": 0.663345195729536,
+            "rareSlotShare": 0
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.75,
+          "validation": {
+            "recall": 0.8173076923076924,
+            "coverage": 0.6585365853658537
+          },
+          "test": {
+            "recall": 0.74644128113879,
+            "coverage": 0.6585365853658537,
+            "categoryDiversity": 0.7081850533807817,
+            "rareSlotShare": 0
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.5,
+          "validation": {
+            "recall": 0.8102564102564104,
+            "coverage": 0.6585365853658537
+          },
+          "test": {
+            "recall": 0.7434756820877817,
+            "coverage": 0.6585365853658537,
+            "categoryDiversity": 0.742348754448397,
+            "rareSlotShare": 0
+          }
+        },
+        {
+          "strategy": "native",
+          "beta": 0,
+          "gamma": 0,
+          "lambda": 0.25,
+          "validation": {
+            "recall": 0.8102564102564104,
+            "coverage": 0.6585365853658537
+          },
+          "test": {
+            "recall": 0.7434756820877817,
+            "coverage": 0.6585365853658537,
+            "categoryDiversity": 0.742348754448397,
+            "rareSlotShare": 0
+          }
+        }
+      ]
+    }
+  }
+}

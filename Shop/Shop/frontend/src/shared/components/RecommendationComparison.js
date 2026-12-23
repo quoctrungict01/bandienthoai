@@ -8,7 +8,7 @@ const reason = item => item.fallbackReason === "same-category" ? "cùng danh m�
 function MethodDetails({ method }) {
     const { params: p, items } = method;
     return (
-        <section className="fbt-breakdown" aria-label={method.name}>
+        <div role="region" className="fbt-breakdown" aria-label={method.name}>
             <h4>{method.name}</h4>
             <p>
                 {p.productMinSupport ? <>Support sản phẩm ≥ {pct(p.productMinSupport)} · danh mục ≥ {pct(p.categoryMinSupport)}</> :
@@ -19,22 +19,42 @@ function MethodDetails({ method }) {
                 {p.lambda < 1 && " · Đa dạng hóa λ = " + p.lambda}
             </p>
             {!items.length && <p>Không có sản phẩm phù hợp.</p>}
-            <ol>
-                {items.map(item => (
-                    <li key={item.productId}>
-                        <Link to={"/ProductDetails-" + item.productId + "?research=1"}>{item.name}</Link>
-                        {" · "}{item.category}
-                        {item.rule ? <>
-                            <div>{item.rule.label}</div>
-                            <div>Sup {pct(item.rule.support)} · Conf {pct(item.rule.confidence)} · Lift {item.rule.lift.toFixed(2)}
-                                {item.score != null && <> · Kulc {item.measures.kulczynski.toFixed(4)} · IR {item.measures.imbalanceRatio.toFixed(4)} · <b>Điểm {item.score.toFixed(4)}</b></>}
-                                {p.lambda < 1 && <> · Phạt trùng danh mục {(item.diversityPenalty * (1 - p.lambda)).toFixed(2)}</>}
-                            </div>
-                        </> : <div>Dự phòng · {reason(item)}</div>}
-                    </li>
-                ))}
-            </ol>
-        </section>
+            {items.length > 0 && (
+                <div className="fbt-scroll">
+                    <table aria-label={"Chi tiết " + method.name}>
+                        <thead>
+                            <tr>
+                                <th>Hạng</th><th>Sản phẩm</th><th>Lý do gợi ý</th>
+                                <th>Sup</th><th>Conf</th><th>Lift</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {items.map((item, index) => (
+                                <tr key={item.productId}>
+                                    <th scope="row">{index + 1}</th>
+                                    <td>
+                                        <Link to={"/ProductDetails-" + item.productId + "?research=1"}>{item.name}</Link>
+                                        <div className="fbt-category">{item.category}</div>
+                                    </td>
+                                    <td>
+                                        <div>{item.rule ? item.rule.label : "Dự phòng · " + reason(item)}</div>
+                                        {item.rule && item.score != null && (
+                                            <div>Kulc {item.measures.kulczynski.toFixed(4)} · IR {item.measures.imbalanceRatio.toFixed(4)} · <b>Điểm {item.score.toFixed(4)}</b></div>
+                                        )}
+                                        {item.rule && p.lambda < 1 && (
+                                            <div>Phạt trùng danh mục {(item.diversityPenalty * (1 - p.lambda)).toFixed(2)}</div>
+                                        )}
+                                    </td>
+                                    <td>{item.rule ? pct(item.rule.support) : "—"}</td>
+                                    <td>{item.rule ? pct(item.rule.confidence) : "—"}</td>
+                                    <td>{item.rule ? item.rule.lift.toFixed(2) : "—"}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+        </div>
     );
 }
 

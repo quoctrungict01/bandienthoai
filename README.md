@@ -7,7 +7,7 @@ TrungShop là website thương mại điện tử bán điện thoại và phụ
 | Phần | Nội dung | Trạng thái |
 |---|---|---|
 | **Ứng dụng website** | Shop (khách hàng), Admin (quản trị), Backend API | Chạy được; gợi ý dùng luật kết hợp một cấp (Chương 6) |
-| **Nghiên cứu học thuật** | Đánh giá offline; M1 (luật đa mức), M2 (có ràng buộc), M3 (xếp hạng, đa dạng hóa) — Chương 7 | Có mã, test và báo cáo; **M2 (ràng buộc nghiệp vụ) đã tích hợp vào website**, M1 và M3 ở mức nghiên cứu |
+| **Nghiên cứu học thuật** | Đánh giá offline; M1 (luật đa mức), M2 (có ràng buộc), M3 (xếp hạng, đa dạng hóa) — Chương 7 | Có mã, test và báo cáo; **M2 (ràng buộc nghiệp vụ) đã tích hợp vào website**, M1 và M3 có trong bảng so sánh nghiên cứu |
 
 Tài liệu tham khảo: Han, Kamber, Pei, *Data Mining: Concepts and Techniques*, 3rd Ed., Chương 6–7.
 
@@ -286,6 +286,9 @@ Với luật A ⇒ B trên tập đơn hàng:
 - **Ràng buộc nghiệp vụ M2 bật mặc định** (`src/apps/services/recommendation/business-rules.js`) cho cả luật và gợi ý dự phòng: đang xem điện thoại thì không gợi ý điện thoại khác; ốp lưng/kính cường lực phải đúng dòng máy (theo tên). Điện thoại hay phụ kiện xác định theo **tên danh mục** (iPhone, Apple, Samsung, Xiaomi, OPPO, Vivo, Nokia, Sony, ...).
 - Mặc định dùng FP-Growth.
 - Thêm `?research=1` vào URL trang chi tiết sản phẩm sẽ hiện bảng nghiên cứu: nút chuyển Apriori / FP-Growth, nút bật/tắt ràng buộc M2 và chỉ số của luật. Bảng này không có link nào trên giao diện khách. API: `?algorithm=apriori|fpgrowth`, `?constraints=business|none`.
+- Trong chế độ nghiên cứu, chọn **So sánh 7 phương pháp** để xem Top-5 của luật một cấp, M1, M2, M1 + M2, M3 Kulc–IR, M3 đa dạng hóa và M2 + M3-C. Bấm tên từng hàng để xem luật nguồn và các chỉ số. Dấu * chỉ gợi ý dự phòng. Thử iPhone 12 64GB hoặc Củ sạc nhanh Samsung 45W.
+- API gợi ý với `?compare=1&algorithm=fpgrowth` (hoặc `apriori`) dùng toàn bộ lịch sử hiện tại và các cấu hình cố định trong `src/apps/services/recommendation/comparison.js` đã chọn trên validation GR2-demo. Bảng so sánh độc lập với nút bật/tắt M2. Báo cáo offline dùng 800 đơn để học và 200 đơn để chấm nên danh sách có thể khác. Khi triển khai backend cần giữ thư mục `research/` cùng `src/`.
+
 
 ### 6.2 Nghiên cứu mở rộng (Chương 7) — M2 đã tích hợp, M1/M3 ở mức nghiên cứu
 

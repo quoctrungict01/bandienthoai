@@ -178,6 +178,17 @@ function createRecommendationService(deps, config = {}) {
         }
         const options = parseOptions(query);
 
+        if (query.compare === "1") {
+            const [snap, docs] = await Promise.all([getSnapshot(), loadProducts()]);
+            const catalog = docs.map(toPlainProduct);
+            if (!catalog.some(p => p._id === productId)) {
+                throw new RecommendationError(404, "PRODUCT_NOT_FOUND", "Không tìm thấy sản phẩm.");
+            }
+            const { compare } = require("./comparison");
+            return { productId, algorithm: options.algorithm, transactionCount: snap.transactions.length,
+                methods: compare(snap, catalog, options.algorithm, productId) };
+        }
+
         let products;
         let model;
         try {

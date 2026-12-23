@@ -121,3 +121,40 @@ test("Nạp router mặc định không mở kết nối MongoDB (model chỉ đ
     assert.equal(mongoose.connection.readyState, 0);
     assert.equal(typeof recommendationRouter.getDefaultService, "function");
 });
+
+test("So sánh 7 phương pháp trên cùng 800 đơn và đối chiếu hai truy vấn test", async t => {
+    const data = require("../../research/evaluation/dataset").datasetFromSeedPlan();
+    const { train, validation } = require("../../research/evaluation/split").temporalSplit(data.orders);
+    const { server, base, service } = await startServer({
+        ...okDeps,
+        loadProducts: async () => data.products,
+        loadOrders: async () => train.concat(validation).map(o => ({ items: o.items.map(prd_id => ({ prd_id })) })),
+    });
+    t.after(() => server.close());
+    const id = name => data.products.find(p => p.name.startsWith(name))._id;
+    const pin = id("Pin dự phòng Xiaomi");
+    const res = await fetch(`${base}/products/${pin}?compare=1`);
+    assert.equal(res.status, 200);
+    const { data: result } = await res.json();
+    assert.equal(result.transactionCount, 800);
+    assert.equal(result.methods.length, 7);
+    const kulc = result.methods.find(m => m.id === "kulc").items[3];
+    assert.equal(kulc.productId, id("Xiaomi 13T Pro"));
+    assert.ok(Math.abs(kulc.score - 0.11263736) < 1e-7);
+    const iphone = await service.recommend(id("iPhone 12"), { compare: "1" });
+    assert.equal(iphone.methods.find(m => m.id === "m1").items[0].productId, id("Củ sạc nhanh USB-C 20W"));
+    for (const product of data.products) {
+        const query = product._id;
+        const fp = await service.recommend(query, { compare: "1" });
+        const apriori = await service.recommend(query, { compare: "1", algorithm: "apriori" });
+        const ids = m => m.items.map(i => i.productId);
+        assert.deepEqual(fp.methods.map(ids), apriori.methods.map(ids));
+        for (const m of fp.methods) {
+            assert.ok(m.items.length <= 5);
+            assert.equal(new Set(ids(m)).size, m.items.length);
+            assert.ok(!ids(m).includes(query));
+        }
+        const normal = await service.recommend(query);
+        assert.deepEqual(ids(fp.methods.find(m => m.id === "m2")), normal.items.map(i => i.product._id));
+    }
+});

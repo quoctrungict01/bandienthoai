@@ -13,6 +13,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getRecommendations } from "../../services/Api";
 import { getImageProduct } from "../ultils";
+import RecommendationComparison from "./RecommendationComparison";
 import PriceTag from "./PriceTag";
 import "./FrequentlyBoughtTogether.css";
 
@@ -76,7 +77,7 @@ const ProductSection = ({ title, items, research, dimmed }) => (
     </div>
 );
 
-const ResearchPanel = ({ algorithm, onChange, constraints, onConstraintsChange, data, loading, error }) => {
+const ResearchPanel = ({ comparing, toggle, productId, algorithm, onChange, constraints, onConstraintsChange, data, loading, error }) => {
     const sameRequest = data && data.algorithm === algorithm && (data.params?.constraints || "business") === constraints;
     const meta = sameRequest ? data.meta : null;
     return (
@@ -95,6 +96,10 @@ const ResearchPanel = ({ algorithm, onChange, constraints, onConstraintsChange, 
                         {a.label}
                     </button>
                 ))}
+                <button type="button" className="btn btn-sm btn-outline-primary" aria-expanded={comparing} onClick={toggle}>
+                    {comparing ? "Đóng so sánh" : "So sánh 7 phương pháp"}
+                </button>
+                {comparing ? <RecommendationComparison key={productId + algorithm} productId={productId} algorithm={algorithm} /> : <>
                 <span className="fbt-research-constraints">
                     {" "}
                     Ràng buộc nghiệp vụ (M2):{" "}
@@ -122,6 +127,7 @@ const ResearchPanel = ({ algorithm, onChange, constraints, onConstraintsChange, 
                         {meta.skipped?.constraint ?? 0}
                     </div>
                 )}
+                </>}
             </div>
         </div>
     );
@@ -130,13 +136,15 @@ const ResearchPanel = ({ algorithm, onChange, constraints, onConstraintsChange, 
 const FrequentlyBoughtTogether = ({ productId }) => {
     const [searchParams] = useSearchParams();
     const research = searchParams.get("research") === "1" || process.env.REACT_APP_RECO_RESEARCH === "true";
+    const [expanded, setExpanded] = useState(false);
+    const comparing = research && expanded;
     const [algorithm, setAlgorithm] = useState("fpgrowth");
     const [constraints, setConstraints] = useState("business"); // chỉ đổi được trong chế độ nghiên cứu
     const [state, setState] = useState({ loading: true, error: null, data: null });
     const lastProductId = useRef(productId);
 
     useEffect(() => {
-        if (!productId) return undefined;
+        if (!productId || comparing) return undefined;
         let cancelled = false; // bỏ kết quả cũ nếu đổi sản phẩm/thuật toán nhanh
         // Đổi sản phẩm: xóa gợi ý cũ ngay. Đổi thuật toán: giữ gợi ý cũ (làm mờ) tới khi có kết quả.
         const productChanged = lastProductId.current !== productId;
@@ -157,10 +165,10 @@ const FrequentlyBoughtTogether = ({ productId }) => {
         return () => {
             cancelled = true;
         };
-    }, [productId, algorithm, constraints, research]);
+    }, [productId, algorithm, constraints, research, comparing]);
 
     const { loading, error, data } = state;
-    const items = data?.items || [];
+    const items = comparing ? [] : data?.items || [];
     const ruleItems = items.filter((i) => i.source === "association-rule");
     const fallbackItems = items.filter((i) => i.source === "fallback");
     const dimmed = loading && Boolean(data);
@@ -169,12 +177,15 @@ const FrequentlyBoughtTogether = ({ productId }) => {
         <>
             {research && (
                 <ResearchPanel
+                    comparing={comparing}
+                    toggle={() => setExpanded(value => !value)}
+                    productId={productId}
                     algorithm={algorithm}
                     onChange={setAlgorithm}
                     constraints={constraints}
                     onConstraintsChange={setConstraints}
                     data={data}
-                    loading={loading}
+                    loading={!comparing && loading}
                     error={error}
                 />
             )}

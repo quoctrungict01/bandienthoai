@@ -32,3 +32,18 @@
 .fbt-research-meta, .fbt-research-error { margin-top: 6px; color: #333; }
 .fbt-research-error { color: #EB1F27; }
 .fbt-metrics { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #ddd; font-size: 12px; text-align: left; color: #333; }
+
+.fbt-compare { margin-top: 14px; color: #263544; }
+.fbt-scroll { overflow-x: auto; }
+.fbt-compare table { width: 100%; min-width: 760px; table-layout: fixed; font-size: 12px; }
+.fbt-compare th, .fbt-compare td { padding: 8px; border-bottom: 1px solid #dde4ed; vertical-align: middle; }
+.fbt-compare th:first-child { position: sticky; left: 0; width: 135px; background: #f1f5f9; }
+.fbt-compare thead { background: #f1f5f9; }
+.fbt-compare button { padding: 4px; background: transparent; border: none; text-align: left; font-weight: bold; color: #155497; cursor: pointer; }
+.fbt-compare tr.selected, .fbt-compare tr.selected th { background: #e0efff; }
+.fbt-compare tr.selected th { box-shadow: inset 3px 0 #155497; }
+.fbt-breakdown { margin-top: 16px; }
+.fbt-breakdown h4 { font-size: 16px; font-weight: 700; }
+.fbt-breakdown ol { padding-left: 22px; }
+.fbt-breakdown li { padding: 6px 0; border-top: 1px solid #e5e9ee; }
+.fbt-breakdown a { color: #155497; font-weight: bold; }

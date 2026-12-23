@@ -155,3 +155,25 @@ test("Khách: không có nút ràng buộc và luôn gọi API với tham số m
     expect(screen.queryByRole("button", { name: /Ràng buộc/ })).toBeNull();
     expect(getRecommendations).toHaveBeenLastCalledWith("p0", { params: { algorithm: "fpgrowth" } });
 });
+
+test("So sánh theo sản phẩm: chuyển M1 sang M3 rồi quay lại M2", async () => {
+    const normal = response("fpgrowth", [ruleItem("a1", "Ốp iPhone")]);
+    const item = { productId: "a2", name: "Củ sạc", rule: { label: "Danh mục iPhone → Củ sạc", confidence: 0.4, support: 0.1, lift: 2 } };
+    const params = { base: "m1", minConfidence: 0.05, productMinSupport: 0.002, categoryMinSupport: 0.1, lambda: 1 };
+    const methods = [
+        { id: "m1", name: "M1 đa mức", params, items: [item] },
+        { id: "kulc", name: "M3 Kulc–IR", params: { base: "flat", minSupport: 0.003, minConfidence: 0.05, strategy: "kulc-ir", beta: 0.5, lambda: 1 },
+            items: [{ ...item, score: 0.25, measures: { kulczynski: 0.5, imbalanceRatio: 1 } }] },
+    ];
+    getRecommendations.mockResolvedValueOnce(normal).mockResolvedValueOnce({ data: { data: { methods, transactionCount: 1000 } } }).mockResolvedValue(normal);
+    renderAt("/ProductDetails-p0?research=1");
+    await screen.findByText("Ốp iPhone");
+    fireEvent.click(screen.getByText("So sánh 7 phương pháp"));
+    expect(await screen.findByText(item.rule.label)).toBeInTheDocument();
+    expect(getRecommendations).toHaveBeenLastCalledWith("p0", { params: { algorithm: "fpgrowth", compare: "1" } });
+    fireEvent.click(screen.getByRole("button", { name: "M3 Kulc–IR" }));
+    expect(screen.getByText("Điểm 0.2500")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Đóng so sánh"));
+    await screen.findByText("Ốp iPhone");
+    expect(screen.queryByRole("table")).toBeNull();
+});
